@@ -1,6 +1,7 @@
 <?php
 namespace TLDers\ThemeCore;
 
+use TLDers\Core\Features;
 use TLDers\Core\Module as Base;
 
 defined( 'ABSPATH' ) || exit;
@@ -18,7 +19,7 @@ final class Module extends Base {
 	}
 
 	public function version(): string {
-		return '0.1.0';
+		return '0.2.0';
 	}
 
 	public function description(): string {
@@ -27,6 +28,23 @@ final class Module extends Base {
 
 	protected function menu_title(): string {
 		return __( 'Get Started', 'tlders-theme-core' );
+	}
+
+	public function free_features(): array {
+		return array(
+			__( 'Overview of all TLDers plugins', 'tlders-theme-core' ),
+			__( 'Brand colours, corner radius and font for every TLDers tool', 'tlders-theme-core' ),
+			__( 'Starter pages and a TLDers menu', 'tlders-theme-core' ),
+			__( 'Demo content you can remove in one click', 'tlders-theme-core' ),
+		);
+	}
+
+	public function pro_features(): array {
+		return array(
+			'setup.designs' => array( 'label' => __( 'Premium page designs', 'tlders-theme-core' ), 'description' => __( 'Landing, review, comparison and deals page layouts, built from blocks and your active TLDers tools.', 'tlders-theme-core' ) ),
+			'setup.presets' => array( 'label' => __( 'Brand presets and transfer', 'tlders-theme-core' ), 'description' => __( 'Ready-made colour presets, your own saved presets, and brand settings export and import between sites.', 'tlders-theme-core' ) ),
+			'setup.whitelabel' => array( 'label' => __( 'White label', 'tlders-theme-core' ), 'description' => __( 'Your own name and logo instead of TLDers in the WordPress admin.', 'tlders-theme-core' ) ),
+		);
 	}
 
 	public function settings_fields(): array {
@@ -292,6 +310,13 @@ final class Module extends Base {
 			printf( '<form method="post" action="%s"><input type="hidden" name="action" value="tlders_setup_demo_remove">%s<p>%s %s</p></form>', $post, wp_nonce_field( 'tlders_setup_demo_remove', '_wpnonce', true, false ), esc_html( sprintf( _n( '%d demo item is on this site.', '%d demo items are on this site.', $demo, 'tlders-theme-core' ), $demo ) ), get_submit_button( __( 'Remove demo content', 'tlders-theme-core' ), 'delete', 'submit', false ) ); // phpcs:ignore WordPress.Security.EscapeOutput
 		} else {
 			printf( '<form method="post" action="%s"><input type="hidden" name="action" value="tlders_setup_demo">%s%s</form>', $post, wp_nonce_field( 'tlders_setup_demo', '_wpnonce', true, false ), get_submit_button( __( 'Import demo content', 'tlders-theme-core' ), 'secondary', 'submit', false ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+		}
+		/** TLDers Pro adds page designs, brand presets and white label here. */
+		do_action( 'tlders_setup_settings_extra', $this );
+		foreach ( array_keys( $this->pro_features() ) as $id ) {
+			if ( ! Features::can_use( $id ) ) {
+				echo Features::locked( $id ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in locked().
+			}
 		}
 		echo '</div>';
 	}
