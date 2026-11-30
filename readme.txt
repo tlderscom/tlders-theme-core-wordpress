@@ -2,14 +2,14 @@
 Contributors: tlders
 Tags: setup, branding, starter pages, demo content, suite
 Requires at least: 6.5
-Tested up to: 6.9
+Tested up to: 7.1
 Requires PHP: 8.0
 Requires Plugins: tlders-core
-Stable tag: 0.2.0
+Stable tag: 0.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Setup wizard for the TLDers suite: brand colours and fonts for every TLDers tool, a plugin checklist, one-click starter pages and menu, and removable demo content.
+Setup wizard for the TLDers suite: brand colours and fonts, a plugin checklist, starter pages and menu, and removable demo content.
 
 == Description ==
 
@@ -34,6 +34,9 @@ Pages you create stay yours. Deleting the plugin keeps its settings unless you t
 This plugin does not connect to any external service.
 
 == Changelog ==
+
+= 0.2.1 =
+* Tested with WordPress 7.1. Code fixes found by Plugin Check.
 
 = 0.2.0 =
 * Free vs Pro: Pro feature declarations and hooks for TLDers Pro.

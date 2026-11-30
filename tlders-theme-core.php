@@ -3,7 +3,7 @@
  * Plugin Name:       TLDers Theme Core
  * Plugin URI:        https://tlders.com/
  * Description:       Setup wizard for the TLDers suite: brand colours and fonts for every TLDers tool, a plugin checklist, one-click starter pages and menu, and removable demo content.
- * Version:           0.2.0
+ * Version:           0.2.1
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Requires Plugins:  tlders-core

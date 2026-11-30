@@ -40,7 +40,7 @@ final class Suite {
 				'tlders-blocks'                => array( 'Blocks', '', '', '' ),
 				'tlders-analytics'             => array( 'Analytics', '', '', '' ),
 				'tlders-license-manager'       => array( 'License Manager', '', '', '' ),
-				'tlders-wp-toolkit'            => array( 'WP Toolkit', '', '', '' ),
+				'tlders-wp-toolkit'            => array( 'Site Toolkit', '', '', '' ),
 				'tlders-web-tools'             => array( 'Web Tools', __( 'Web Tools', 'tlders-theme-core' ), 'web-tools', "[tlders_my_ip]\n\n[tlders_ip_lookup]\n\n[tlders_http_headers]" ),
 				'tlders-product-comparison'    => array( 'Product Comparison', '', '', '' ),
 			)
