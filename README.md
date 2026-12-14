@@ -2,7 +2,7 @@
 
 The setup hub for the TLDers plugin suite. Brand every TLDers tool with your colours, see which plugins are active, create starter pages and a menu in one click, and try everything with demo content you can remove just as easily.
 
-**Requires:** [TLDers Core](https://github.com/tlderscom/tlders-core-wordpress) **0.3.0 or newer**.
+**Requires:** [TLDers Core](https://github.com/tlderscom/tlders-core-wordpress) **0.4.0 or newer**.
 **Requirements:** WordPress 6.5+, PHP 8.0+.
 
 ## Get started (TLDers → Get Started)

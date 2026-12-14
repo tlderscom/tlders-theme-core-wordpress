@@ -19,7 +19,7 @@ final class Module extends Base {
 	}
 
 	public function version(): string {
-		return '0.2.1';
+		return '0.2.2';
 	}
 
 	public function description(): string {
@@ -75,7 +75,7 @@ final class Module extends Base {
 	}
 
 	protected function hooks(): void {
-		add_action( 'wp_head', array( $this, 'brand_css' ), 99 );
+		add_action( 'wp_enqueue_scripts', array( $this, 'brand_css' ), 99 );
 		add_action( 'admin_post_tlders_setup_pages', array( $this, 'create_pages' ) );
 		add_action( 'admin_post_tlders_setup_demo', array( $this, 'import_demo' ) );
 		add_action( 'admin_post_tlders_setup_demo_remove', array( $this, 'remove_demo' ) );
@@ -102,7 +102,7 @@ final class Module extends Base {
 	}
 
 	public function brand_css(): void {
-		echo '<style id="tlders-brand">' . $this->brand_css_rules() . "</style>\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- built from sanitized colours and integers.
+		wp_add_inline_style( 'tlders-core', $this->brand_css_rules() );
 	}
 
 	/* ------------------------------------------------------ Starter pages */
@@ -289,7 +289,7 @@ final class Module extends Base {
 		}
 		/* translators: 1: active, 2: total */
 		echo '<h2>1. ' . esc_html( sprintf( __( 'Plugins (%1$d of %2$d active)', 'tlders-theme-core' ), $active, count( Suite::plugins() ) ) ) . '</h2>';
-		echo '<details><summary>' . esc_html__( 'Show all TLDers plugins', 'tlders-theme-core' ) . '</summary><table class="widefat striped" style="max-width:760px;margin-top:.5em"><tbody>' . $rows . '</tbody></table></details>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
+		echo wp_kses( '<details><summary>' . esc_html__( 'Show all TLDers plugins', 'tlders-theme-core' ) . '</summary><table class="widefat striped" style="max-width:760px;margin-top:.5em"><tbody>' . $rows . '</tbody></table></details>', \TLDers\Core\Module::allowed_html() );
 
 		// Step 2: brand.
 		echo '<h2>2. ' . esc_html__( 'Brand', 'tlders-theme-core' ) . '</h2><form method="post" action="options.php">';
@@ -300,22 +300,22 @@ final class Module extends Base {
 
 		// Step 3: pages.
 		echo '<h2>3. ' . esc_html__( 'Starter pages', 'tlders-theme-core' ) . '</h2><p>' . esc_html__( 'Creates a page for each active tool (WHOIS lookup, hosting directory, deals, calculator, status…) and a "TLDers" menu. Existing pages are kept.', 'tlders-theme-core' ) . '</p>';
-		printf( '<form method="post" action="%s"><input type="hidden" name="action" value="tlders_setup_pages">%s<label><input type="checkbox" name="front" value="1"> %s</label> %s</form>', $post, wp_nonce_field( 'tlders_setup_pages', '_wpnonce', true, false ), esc_html__( 'Use the hosting directory (or WHOIS lookup) as my front page', 'tlders-theme-core' ), get_submit_button( __( 'Create starter pages', 'tlders-theme-core' ), 'secondary', 'submit', false ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+		echo wp_kses( sprintf( '<form method="post" action="%s"><input type="hidden" name="action" value="tlders_setup_pages">%s<label><input type="checkbox" name="front" value="1"> %s</label> %s</form>', $post, wp_nonce_field( 'tlders_setup_pages', '_wpnonce', true, false ), esc_html__( 'Use the hosting directory (or WHOIS lookup) as my front page', 'tlders-theme-core' ), get_submit_button( __( 'Create starter pages', 'tlders-theme-core' ), 'secondary', 'submit', false ) ), \TLDers\Core\Module::allowed_html() );
 
 		// Step 4: demo content.
 		$demo = count( $this->demo_ids() );
 		echo '<h2>4. ' . esc_html__( 'Demo content', 'tlders-theme-core' ) . '</h2><p>' . esc_html__( 'Sample hosting providers, deals, data centers, a domain listing and a (draft) banner, so you can see every tool working. All of it can be removed in one click.', 'tlders-theme-core' ) . '</p>';
 		if ( $demo ) {
 			/* translators: %d items */
-			printf( '<form method="post" action="%s"><input type="hidden" name="action" value="tlders_setup_demo_remove">%s<p>%s %s</p></form>', $post, wp_nonce_field( 'tlders_setup_demo_remove', '_wpnonce', true, false ), esc_html( sprintf( _n( '%d demo item is on this site.', '%d demo items are on this site.', $demo, 'tlders-theme-core' ), $demo ) ), get_submit_button( __( 'Remove demo content', 'tlders-theme-core' ), 'delete', 'submit', false ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+			echo wp_kses( sprintf( '<form method="post" action="%s"><input type="hidden" name="action" value="tlders_setup_demo_remove">%s<p>%s %s</p></form>', $post, wp_nonce_field( 'tlders_setup_demo_remove', '_wpnonce', true, false ), esc_html( sprintf( _n( '%d demo item is on this site.', '%d demo items are on this site.', $demo, 'tlders-theme-core' ), $demo ) ), get_submit_button( __( 'Remove demo content', 'tlders-theme-core' ), 'delete', 'submit', false ) ), \TLDers\Core\Module::allowed_html() );
 		} else {
-			printf( '<form method="post" action="%s"><input type="hidden" name="action" value="tlders_setup_demo">%s%s</form>', $post, wp_nonce_field( 'tlders_setup_demo', '_wpnonce', true, false ), get_submit_button( __( 'Import demo content', 'tlders-theme-core' ), 'secondary', 'submit', false ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+			echo wp_kses( sprintf( '<form method="post" action="%s"><input type="hidden" name="action" value="tlders_setup_demo">%s%s</form>', $post, wp_nonce_field( 'tlders_setup_demo', '_wpnonce', true, false ), get_submit_button( __( 'Import demo content', 'tlders-theme-core' ), 'secondary', 'submit', false ) ), \TLDers\Core\Module::allowed_html() );
 		}
 		/** TLDers Pro adds page designs, brand presets and white label here. */
 		do_action( 'tlders_setup_settings_extra', $this );
 		foreach ( array_keys( $this->pro_features() ) as $id ) {
 			if ( ! Features::can_use( $id ) ) {
-				echo Features::locked( $id ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in locked().
+				echo wp_kses( Features::locked( $id ), \TLDers\Core\Module::allowed_html() );
 			}
 		}
 		echo '</div>';
